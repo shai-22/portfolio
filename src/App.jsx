@@ -1,45 +1,33 @@
-import { useState } from "react";
 import "./App.css";
+import dailyMailImage from "./assets/images/daily-mail.png";
+import phoneAppImage from "./assets/images/phoneapp.jpeg";
+import project404Image from "./assets/images/proj404.png";
+import sentinelsImage from "./assets/images/sentinels-launch.png";
 
 const projects = [
   {
     name: "Phone Application",
-    category: "App",
     link: "https://www.behance.net/gallery/259620133/Phone-Application",
+    image: phoneAppImage,
   },
   {
     name: "Website Redesign to Daily Mail Online",
-    category: "Website",
     link: "https://www.behance.net/gallery/198658067/Website-Redesign-to-Daily-Mail-Online-(Project)",
-  },
-  {
-    name: "Artist Website",
-    category: "Website",
-    link: "https://www.behance.net/gallery/198315525/Artist-Website",
+    image: dailyMailImage,
   },
   {
     name: "eSports Team Website",
-    category: "Website",
     link: "https://www.behance.net/gallery/197979361/eSports-Team-Website-(Prelims-Exam)",
+    image: sentinelsImage,
   },
   {
-    name: "Pharmaceutical Business Website",
-    category: "Website",
-    link: "https://www.behance.net/gallery/196990633/Pharmaceutical-Business-Website",
-  },
-  {
-    name: "A Personal Professional Website",
-    category: "Website",
-    link: "https://www.behance.net/gallery/196396395/A-Personal-Professional-Website",
+    name: "Project 404 - Prologue",
+    link: "https://github.com/shai-22/storygame",
+    image: project404Image,
   },
 ];
 
 const services = [
-  {
-    name: "Data Analytics",
-    icon: "▥",
-    description: "Finding useful insights in data and presenting them clearly.",
-  },
   {
     name: "UI/UX Design",
     icon: "✦",
@@ -66,6 +54,14 @@ function SocialIcon({ type }) {
     );
   }
 
+  if (type === "github") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.76 2.19 3.46 1.55.1-.72.39-1.21.7-1.49-2.47-.28-5.06-1.24-5.06-5.5 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.41.11-2.94 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.66.11 2.94.71.78 1.15 1.77 1.15 2.99 0 4.27-2.6 5.21-5.08 5.49.4.35.75 1.02.75 2.06v3.06c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z" />
+      </svg>
+    );
+  }
+
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <circle cx="6.5" cy="7" r="1.5" fill="currentColor" />
@@ -75,13 +71,6 @@ function SocialIcon({ type }) {
 }
 
 function App() {
-  const [category, setCategory] = useState("All");
-
-  const visibleProjects =
-    category === "All"
-      ? projects
-      : projects.filter((project) => project.category === category);
-
   function sendMessage(event) {
     event.preventDefault();
 
@@ -109,15 +98,15 @@ function App() {
           <a href="#about">About</a>
           <a href="#services">Services</a>
           <a href="#projects">Projects</a>
-          <a href="#contact">Contact</a>
         </nav>
-        <a className="hire-button" href="#contact">Hire Me</a>
+        <a className="hire-button" href="#contact">Contact Me</a>
       </header>
 
       <main>
         <section className="hero" id="home">
           <div className="social-links">
             <a href="https://www.behance.net/shailaabenes" target="_blank" rel="noreferrer" aria-label="Behance"><SocialIcon type="behance" /></a>
+            <a href="https://github.com/shai-22" target="_blank" rel="noreferrer" aria-label="GitHub"><SocialIcon type="github" /></a>
             <a href="https://www.linkedin.com/in/smca20040722" target="_blank" rel="noreferrer" aria-label="LinkedIn"><SocialIcon type="linkedin" /></a>
             <a href="#contact" aria-label="Contact">✉</a>
           </div>
@@ -198,29 +187,23 @@ function App() {
           <div className="section-title">
             <p className="eyebrow">A FEW THINGS I’VE MADE</p>
             <h2>My Portfolio</h2>
-            <p>Explore my projects, then open the full work on Behance.</p>
+            <p>Explore my projects on Behance and GitHub.</p>
             <span className="title-line" />
           </div>
 
-          <div className="filters" aria-label="Filter projects">
-            {["All", "Website", "App", "Other"].map((item) => (
-              <button
-                className={category === item ? "filter active" : "filter"}
-                key={item}
-                onClick={() => setCategory(item)}
-              >
-                {item}
-              </button>
-            ))}
-          </div>
-
           <div className="project-list">
-            {visibleProjects.map((project, index) => (
+            {projects.map((project, index) => (
               <article className={`project-card card-${index + 1}`} key={project.name}>
-                <span className="project-category">{project.category}</span>
-                <h3>{project.name}</h3>
-                <a className="project-link" href={project.link} target="_blank" rel="noreferrer">
-                  View project <span>↗</span>
+                <img src={project.image} alt="" />
+                <a
+                  className="project-overlay"
+                  href={project.link}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`View ${project.name}`}
+                >
+                  <h3>{project.name}</h3>
+                  <span className="project-link">View project <b>↗</b></span>
                 </a>
               </article>
             ))}
@@ -252,6 +235,7 @@ function App() {
       <footer className="footer">
         <div className="footer-social">
           <a href="https://www.behance.net/shailaabenes" target="_blank" rel="noreferrer" aria-label="Behance"><SocialIcon type="behance" /></a>
+          <a href="https://github.com/shai-22" target="_blank" rel="noreferrer" aria-label="GitHub"><SocialIcon type="github" /></a>
           <a href="https://www.linkedin.com/in/smca20040722" target="_blank" rel="noreferrer" aria-label="LinkedIn"><SocialIcon type="linkedin" /></a>
           <a href="#home">Back to top ↑</a>
         </div>
