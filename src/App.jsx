@@ -22,7 +22,7 @@ const projects = [
   },
   {
     name: "Project 404 - Prologue",
-    link: "https://github.com/shai-22/storygame",
+    link: "https://shai-22.github.io/storygame/",
     image: project404Image,
   },
 ];
